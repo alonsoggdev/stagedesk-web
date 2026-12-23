@@ -8,16 +8,16 @@
 <meta name="theme-color" content="#0e1116">
 <meta property="og:title" content="StageDeck · Tu concierto, bajo control">
 <meta property="og:description" content="Pistas, clic, mesa, grabación y visuales desde un solo portátil.">
-<meta property="og:image" content="assets/img/directo.webp">
-<link rel="icon" href="assets/img/icon.png">
-<link rel="stylesheet" href="styles.css">
+<meta property="og:image" content="<?= base_url('assets/img/directo.webp') ?>">
+<link rel="icon" href="<?= base_url('assets/img/icon.png') ?>">
+<link rel="stylesheet" href="<?= base_url('css/styles.css') ?>">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <div class="progress" aria-hidden="true"><i id="progress"></i></div>
 
 <header class="nav">
-  <a class="brand" href="#top"><img src="assets/img/icon.png" alt="" width="28" height="28">StageDeck</a>
+  <a class="brand" href="#top"><img src="<?= base_url('assets/img/icon.png') ?>" alt="" width="28" height="28">StageDeck</a>
   <nav>
     <a href="#concierto">Cómo funciona</a>
     <a href="#pantallas">Pantallas</a>
@@ -40,7 +40,7 @@
     </div>
   </div>
   <figure class="hero-shot" id="heroShot">
-    <img src="assets/img/directo.webp" width="1782" height="830" alt="Pantalla de directo de StageDeck: canción actual en grande, forma de onda con sus secciones y botones de transporte">
+    <img src="<?= base_url('assets/img/directo.webp') ?>" width="1782" height="830" alt="Pantalla de directo de StageDeck: canción actual en grande, forma de onda con sus secciones y botones de transporte">
   </figure>
 </section>
 
@@ -125,13 +125,13 @@
         <em>05 · Graba</em>
         <h3>Un archivo por cada canal</h3>
         <p>Al empezar el directo te pregunta si grabas. Si la grabación falla, el concierto sigue sonando.</p>
-        <small class="since" data-since="0.5.20">Llega en la versión 0.5.20</small>
+        <?php if ($pending): ?><small class="since">Llega en la versión 0.5.20</small><?php endif ?>
       </li>
       <li class="step" data-step="5" data-tag="VISUALES">
         <em>06 · Proyecta</em>
         <h3>Visuales que cambian solas</h3>
         <p>Vídeos, imágenes o webs en la pantalla que elijas, al empezar cada canción o sección.</p>
-        <small class="since" data-since="0.5.20">Llega en la versión 0.5.20</small>
+        <?php if ($pending): ?><small class="since">Llega en la versión 0.5.20</small><?php endif ?>
       </li>
     </ol>
   </div>
@@ -141,9 +141,9 @@
   <div class="gallery-pin">
     <h2 class="section-title">La app, <span class="amber">tal cual es</span></h2>
     <div class="gallery-track" id="track">
-      <figure><img loading="lazy" src="assets/img/directo.webp" alt="Vista de directo"><figcaption><b>Directo</b> Lo que suena, lo que viene y nada más.</figcaption></figure>
-      <figure><img loading="lazy" src="assets/img/editor.webp" alt="Editor de canciones con pistas, mezcla y secciones"><figcaption><b>Editor</b> Pistas, salidas, ganancia y secciones.</figcaption></figure>
-      <figure><img loading="lazy" src="assets/img/mesa.webp" alt="Control de la mesa XR18 con faders y compresor"><figcaption><b>Mesa XR18</b> Los 16 canales y su procesado.</figcaption></figure>
+      <figure><img loading="lazy" src="<?= base_url('assets/img/directo.webp') ?>" alt="Vista de directo"><figcaption><b>Directo</b> Lo que suena, lo que viene y nada más.</figcaption></figure>
+      <figure><img loading="lazy" src="<?= base_url('assets/img/editor.webp') ?>" alt="Editor de canciones con pistas, mezcla y secciones"><figcaption><b>Editor</b> Pistas, salidas, ganancia y secciones.</figcaption></figure>
+      <figure><img loading="lazy" src="<?= base_url('assets/img/mesa.webp') ?>" alt="Control de la mesa XR18 con faders y compresor"><figcaption><b>Mesa XR18</b> Los 16 canales y su procesado.</figcaption></figure>
     </div>
     <p class="note">Capturas reales con canciones de demostración.</p>
   </div>
@@ -153,7 +153,7 @@
   <h2 class="section-title reveal">Pensada para <span class="cyan">lo que pasa en una sala</span></h2>
   <div class="cards">
     <article class="card reveal"><h3>El audio manda</h3><p>Grabación y visuales van aparte. Si un cable se suelta o un disco se llena, la música no se para.</p></article>
-    <article class="card reveal"><h3>¿No te dan HDMI?</h3><p>Descarga las visuales numeradas en un ZIP con su hoja de cues, o enseña al técnico una página con lo que toca ahora.</p><small class="since" data-since="0.5.20">Llega en la versión 0.5.20</small></article>
+    <article class="card reveal"><h3>¿No te dan HDMI?</h3><p>Descarga las visuales numeradas en un ZIP con su hoja de cues, o enseña al técnico una página con lo que toca ahora.</p><?php if ($pending): ?><small class="since">Llega en la versión 0.5.20</small><?php endif ?></article>
     <article class="card reveal"><h3>Ensaya desde el móvil</h3><p>En Android silencias tu instrumento, repites una parte o la pones más despacio.</p></article>
     <article class="card reveal"><h3>Todo en un archivo</h3><p>Exporta el proyecto con su audio y pásalo a otro ordenador o al móvil de la banda.</p></article>
     <article class="card reveal"><h3>Con los pies</h3><p>Asigna un pedal MIDI y cambia de canción o de sección sin soltar el instrumento.</p></article>
@@ -161,37 +161,7 @@
   </div>
 </section>
 
-<section class="downloads" id="descargas">
-  <h2 class="section-title reveal">Descarga <span class="amber">StageDeck</span></h2>
-  <p class="version reveal">Última versión publicada: <span class="mono" id="latest">ver en GitHub</span></p>
-  <div class="dl-grid">
-    <article class="dl reveal" data-os="mac">
-      <h3>Mac</h3>
-      <p>Chip de Apple (M1 o posterior)</p>
-      <a class="btn btn-amber" href="https://github.com/alonsoggdev/stagedesk/releases/latest/download/StageDeck-macos-arm64.dmg">Descargar .dmg</a>
-      <a class="btn" href="https://github.com/alonsoggdev/stagedesk/releases/latest/download/StageDeck-macos-arm64.zip">Descargar .zip</a>
-      <details><summary>Si el Mac no la abre</summary><p>Ajustes del Sistema ▸ Privacidad y seguridad ▸ <b>Abrir igualmente</b>. Si dice que está dañada: <code>xattr -cr /Applications/StageDeck.app</code></p></details>
-    </article>
-    <article class="dl reveal" data-os="win">
-      <h3>Windows <span class="badge">en pruebas</span></h3>
-      <p>Windows 10 y 11 de 64 bits</p>
-      <a class="btn btn-amber" href="https://github.com/alonsoggdev/stagedesk/releases/latest/download/StageDeck-windows-x64-setup.exe">Descargar instalador</a>
-      <a class="btn" href="https://github.com/alonsoggdev/stagedesk/releases/latest/download/stagedeck-windows-x64.zip">Versión portátil .zip</a>
-      <details><summary>Si Windows avisa</summary><p>Pulsa <b>Más información ▸ Ejecutar de todas formas</b>.</p></details>
-    </article>
-    <article class="dl reveal" data-os="android">
-      <h3>Android <span class="badge">solo práctica</span></h3>
-      <p>Android 8 o posterior. No controla la mesa.</p>
-      <a class="btn btn-amber" href="https://github.com/alonsoggdev/stagedesk/raw/main/descargas/StageDeck-practica-android.apk">Descargar .apk</a>
-      <details><summary>Cómo instalarla</summary><p>Ábrela desde el móvil y permite «instalar de esta fuente».</p></details>
-    </article>
-  </div>
-
-  <details class="history reveal" id="history">
-    <summary>Versiones anteriores</summary>
-    <ul id="releases"><li><a href="https://github.com/alonsoggdev/stagedesk/releases">Ver todas en GitHub</a></li></ul>
-  </details>
-</section>
+<?= view('partials/downloads') ?>
 </main>
 
 <footer>
@@ -200,6 +170,6 @@
   <a href="#top">Volver arriba ↑</a>
 </footer>
 
-<script src="main.js"></script>
+<script src="<?= base_url('js/main.js') ?>"></script>
 </body>
 </html>

@@ -1,8 +1,8 @@
 /* Los colores y las fuentes son los de la app (crates/app/src/theme.rs). */
-@font-face{font-family:Inter;src:url(assets/fonts/Inter-Regular.otf);font-weight:400;font-display:swap}
-@font-face{font-family:Inter;src:url(assets/fonts/Inter-SemiBold.otf);font-weight:600;font-display:swap}
-@font-face{font-family:"Space Grotesk";src:url(assets/fonts/SpaceGrotesk-Bold.ttf);font-weight:700;font-display:swap}
-@font-face{font-family:"JetBrains Mono";src:url(assets/fonts/JetBrainsMono-Regular.ttf);font-display:swap}
+@font-face{font-family:Inter;src:url(../assets/fonts/Inter-Regular.otf);font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(../assets/fonts/Inter-SemiBold.otf);font-weight:600;font-display:swap}
+@font-face{font-family:"Space Grotesk";src:url(../assets/fonts/SpaceGrotesk-Bold.ttf);font-weight:700;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url(../assets/fonts/JetBrainsMono-Regular.ttf);font-display:swap}
 
 :root{
   --bg:#0e1116;--panel:#151a21;--elev:#1b212a;--line:#27303b;--text:#e7eaef;--muted:#8893a2;

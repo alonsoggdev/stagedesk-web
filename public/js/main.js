@@ -1,5 +1,4 @@
 (() => {
-  const REPO = 'alonsoggdev/stagedesk';
   const $ = (s) => document.querySelector(s);
   const $$ = (s) => [...document.querySelectorAll(s)];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -120,35 +119,4 @@
   const ua = navigator.userAgent;
   const os = /Android/.test(ua) ? 'android' : /Windows/.test(ua) ? 'win' : /Macintosh/.test(ua) ? 'mac' : null;
   if (os) $(`.dl[data-os="${os}"]`).classList.add('mine');
-
-  // Versiones publicadas (si GitHub no responde, quedan los enlaces fijos a la última).
-  const newer = (a, b) => a.localeCompare(b, undefined, { numeric: true }) >= 0;
-  fetch(`https://api.github.com/repos/${REPO}/releases?per_page=100`)
-    .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-    .then((all) => {
-      const list = all.filter((r) => !r.draft && !r.prerelease);
-      if (!list.length) return;
-      const latest = list[0].tag_name.replace(/^v/, '');
-      $('#latest').textContent = `v${latest}`;
-      $$('.since').forEach((el) => { el.hidden = newer(latest, el.dataset.since); });
-      const ul = $('#releases');
-      ul.textContent = '';
-      list.forEach((rel) => {
-        const li = document.createElement('li');
-        const tag = document.createElement('span');
-        tag.textContent = rel.tag_name;
-        const date = document.createElement('span');
-        date.className = 'muted';
-        date.textContent = new Date(rel.published_at).toLocaleDateString('es-ES');
-        li.append(tag, date);
-        rel.assets.filter((a) => /\.(dmg|zip|exe|apk)$/.test(a.name)).forEach((a) => {
-          const link = document.createElement('a');
-          link.href = a.browser_download_url;
-          link.textContent = a.name.replace(/^stagedeck-/i, '');
-          li.append(link);
-        });
-        ul.append(li);
-      });
-    })
-    .catch(() => {});
 })();
